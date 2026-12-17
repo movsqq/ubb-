@@ -1,0 +1,13 @@
+services:
+web:
+build .
+ports:
+- "8080:5000"
+voulmes:
+- ./data:/app/data
+restart :unless-stopped
+healthcheck:
+test: ["CMD", "python", "-c", "import urlib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+interval: 30s
+timeout: 5s
+retries: 3
